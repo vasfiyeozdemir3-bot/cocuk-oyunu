@@ -97,6 +97,12 @@ public class ShadowMatchGame : MonoBehaviour
 
     Material GetDefaultMaterial()
     {
+        // Web sürümünde CreatePrimitive eski (Standard) malzemeyi verir; URP'de mor görünür.
+        // Bu yüzden önce URP Lit shader'ını kullan.
+        var urp = Shader.Find("Universal Render Pipeline/Lit");
+        if (urp != null) return new Material(urp);
+        var std = Shader.Find("Standard");
+        if (std != null && UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline == null) return new Material(std);
         var tmp = GameObject.CreatePrimitive(PrimitiveType.Cube);
         var m = tmp.GetComponent<Renderer>().sharedMaterial;
         Destroy(tmp);
